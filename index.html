@@ -1,15 +1,90 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>website</title>
-  </head>
-  <body>
-    <h1>Hello</h1>
-    <h2>I am sona!</h2>
-  </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+            <h1>CHAPHANG</h1>
+        <div class="header-right">
+            <a href="my-account.html"><h4>My Account</h4></a>
+            <a href="cart.html"><h4>Cart</h4></a>
+        </div>
+        <nav>
+            <div>
+                <a href="diy.html" title="Experience" alt="Experience">Experience</a>
+                <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+                <a href="candles.html" title="Candles" alt="Candles">Candles</a>
+                <a href="aromastone.html" title="Aroma Stone" alt="Aroma Stone">Aroma Stone</a>
+                <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
+            </div>
+        </nav>
+    </header>
+    <section class="main" aria-label="main">
+        <div class="hero-track">
+            <video autoplay muted loop>
+                <source src="image/1 (1).mp4" type="video/mp4">
+            </video>
+            <img src="image/4.png" alt="茶芳香氛系列" data-series="香水系列">
+            <img src="image/5.png" alt="茶芳香氛系列" data-series="擴香石系列">
+            <img src="image/3.png" alt="茶芳香氛系列" data-series="香氛蠟燭">
+        </div>
+
+        <button class="arrow-back" type="button" aria-label="back" disabled> < </button>
+        <button class="arrow" type="button" aria-label="Next"> > </button>
+
+        <div class="indicators" role="group" aria-label="選擇商品系列"></div>
+    </section>
 
 
-</html>
+    <script>
+        const hero = document.querySelector('.main');
+        const track = document.querySelector('.hero-track');
+        const slides = Array.from(track.children);
+        const video = track.querySelector('video');
+        const backButton = document.querySelector('.arrow-back');
+        const nextButton = document.querySelector('.arrow');
+        const indicators = document.querySelector('.indicators');
+
+        let currentIndex = 0;
+
+        const indicatorButtons = slides.map((slide, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = slide.dataset.series;
+            button.addEventListener('click', () => showSlide(index));
+            indicators.appendChild(button);
+            return button;
+        });
+
+        function showSlide(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            currentIndex = index;
+            backButton.disabled = index === 0;
+            nextButton.disabled = index === slides.length - 1;
+
+            indicatorButtons.forEach((button, buttonIndex) => {
+                const isCurrent = buttonIndex === index;
+                button.setAttribute('aria-current', String(isCurrent));
+                slides[buttonIndex].setAttribute('aria-hidden', String(!isCurrent));
+            });
+
+            if(slides[index]===video) {
+                video.play().catch(error => {
+                    console.warn('Error playing video:', error);
+                });
+            } else {
+                video.pause();
+            }
+        }
+
+            backButton.addEventListener('click', () => showSlide(currentIndex - 1));
+            nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
+
+            showSlide(0);
+    </script>
+    
+</body>
